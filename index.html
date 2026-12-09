@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart City Service Portal - Web Technologies practical examination project">
+  <title>Smart City Service Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-icon">⌂</span><span>City<span class="brand-light">Connect</span><small>SMART CITY SERVICE PORTAL</small></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  <nav id="mainNav">
+    <a href="#home">Home</a><a href="#profile">Profile</a><a href="#tasks">Tasks</a><a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">SMART CITY • BETTER LIVING</span>
+    <h1>Your city.<br><em>Your voice.</em><br>Our action.</h1>
+    <p>A simple digital platform to report city problems, request public services, calculate charges and follow service activity.</p>
+    <div class="hero-actions"><a class="btn primary" href="#tasks">Explore 30 Tasks <span>→</span></a><a class="btn ghost" href="#request-form">Submit a request</a></div>
+    <div class="hero-note"><span class="live-dot"></span> Citizen services, all in one place</div>
+  </div>
+  <div class="hero-art" aria-label="Illustration of a modern smart city">
+    <div class="sun"></div><div class="city-skyline"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="road"></div><div class="art-label"><b>01</b><span>Connected<br>communities</span></div>
+  </div>
+</section>
+
+<section class="stats wrap" aria-label="Portal overview">
+  <article class="stat"><span class="stat-icon">▦</span><div><strong>30</strong><small>Practical tasks</small></div></article>
+  <article class="stat"><span class="stat-icon">♧</span><div><strong>5</strong><small>Service categories</small></div></article>
+  <article class="stat"><span class="stat-icon">◎</span><div><strong>24/7</strong><small>Digital access</small></div></article>
+  <article class="stat"><span class="stat-icon">✓</span><div><strong>1</strong><small>Unified portal</small></div></article>
+</section>
+
+<section id="profile" class="section wrap">
+  <div class="section-heading"><div><span class="eyebrow">STUDENT DETAILS</span><h2>Personal profile</h2></div><span class="section-number">01 / PROFILE</span></div>
+  <div class="profile-card">
+    <div class="avatar">AC</div><div class="profile-main"><h3>Student Profile</h3><p class="muted">Web Technologies • Practical Examination 2026/2027</p>
+      <div class="profile-grid"><div><small>Student name</small><b>ABINRAJ CHOVULLAKANDY</b></div><div><small>Institution</small><b>Riga Nordic University</b></div><div><small>Programme</small><b>Information Technology</b></div><div><small>Assigned set</small><b>Set E – Smart City Service Portal</b></div></div>
+    </div><span class="profile-badge">INDIVIDUAL PROJECT</span>
+  </div>
+  
+</section>
+
+<section id="tasks" class="section tasks-section">
+  <div class="wrap">
+    <div class="section-heading"><div><span class="eyebrow">INTERACTIVE WORKSPACE</span><h2>Practical task library</h2><p class="muted">Choose any task to jump directly to its working demonstration.</p></div><span class="section-number">30 TASKS</span></div>
+    <div class="task-layout">
+      <aside class="task-sidebar"><h3>Quick navigation</h3><p>All 30 examination requirements</p><div id="taskNav" class="task-nav"></div></aside>
+      <div class="task-content">
+        <div class="task-group-label">01 — STRING MANIPULATION</div>
+        <div id="task1" class="task-card"><div class="task-title"><span>01</span><div><h3>Reverse a complaint</h3><p>Accept a complaint description and display it in reverse order.</p></div></div><label for="reverseInput">Complaint description</label><input id="reverseInput" value="Street light is not working"><button onclick="reverseComplaint()">Reverse text</button><output id="reverseOutput" class="result"></output></div>
+        <div id="task2" class="task-card"><div class="task-title"><span>02</span><div><h3>Reference characters</h3><p>Extract the first, second and last characters from a complaint reference.</p></div></div><label for="charInput">Complaint reference</label><input id="charInput" value="SC20261234"><button onclick="extractChars()">Extract characters</button><output id="charOutput" class="result"></output></div>
+        <div id="task3" class="task-card"><div class="task-title"><span>03</span><div><h3>Longest word</h3><p>Find the longest word in a citizen's complaint.</p></div></div><label for="longestInput">Complaint</label><input id="longestInput" value="Damaged pedestrian crossing near the university"><button onclick="findLongest()">Find longest word</button><output id="longestOutput" class="result"></output></div>
+        <div id="task4" class="task-card"><div class="task-title"><span>04</span><div><h3>Uppercase complaint</h3><p>Convert a complaint description into uppercase.</p></div></div><label for="upperInput">Complaint</label><input id="upperInput" value="Garbage collection is delayed"><button onclick="uppercaseComplaint()">Convert to uppercase</button><output id="upperOutput" class="result"></output></div>
+        <div id="task5" class="task-card"><div class="task-title"><span>05</span><div><h3>Replace a selected word</h3><p>Replace one word in a citizen's complaint with another word.</p></div></div><label for="replaceText">Complaint</label><input id="replaceText" value="The road near my house is damaged"><div class="input-row"><div><label for="oldWord">Word to replace</label><input id="oldWord" value="damaged"></div><div><label for="newWord">New word</label><input id="newWord" value="repaired"></div></div><button onclick="replaceWord()">Replace word</button><output id="replaceOutput" class="result"></output></div>
+        <div id="task6" class="task-card"><div class="task-title"><span>06</span><div><h3>Count text elements</h3><p>Count words, spaces and special characters in a complaint.</p></div></div><label for="countInput">Complaint</label><input id="countInput" value="Please fix road #12!"><button onclick="countText()">Count elements</button><output id="countOutput" class="result"></output></div>
+
+        <div class="task-group-label">02 — ARRAYS AND ARRAY METHODS</div>
+        <div id="task7" class="task-card"><div class="task-title"><span>07</span><div><h3>City service categories</h3><p>Create and display an array of five city service categories.</p></div></div><button onclick="showCategories()">Display categories</button><output id="categoriesOutput" class="result"></output></div>
+        <div id="task8" class="task-card"><div class="task-title"><span>08</span><div><h3>Second service category</h3><p>Display the second category from the service array.</p></div></div><button onclick="secondCategory()">Show second category</button><output id="secondOutput" class="result"></output></div>
+        <div id="task9" class="task-card"><div class="task-title"><span>09</span><div><h3>Reported issues array</h3><p>Use popup inputs to create an array of issues and display its final element.</p></div></div><button onclick="createIssues()">Enter issues using popups</button><output id="issuesOutput" class="result"></output></div>
+        <div id="task10" class="task-card"><div class="task-title"><span>10</span><div><h3>Find category index</h3><p>Find the index of a selected service category.</p></div></div><label for="indexCategory">Select category</label><select id="indexCategory"><option>Road Maintenance</option><option>Waste Management</option><option>Water Supply</option><option>Street Lighting</option><option>Public Transport</option></select><button onclick="findCategoryIndex()">Find index</button><output id="indexOutput" class="result"></output></div>
+        <div id="task11" class="task-card"><div class="task-title"><span>11</span><div><h3>Increase service charges</h3><p>Use map() to increase every service charge by 10%.</p></div></div><button onclick="increaseCharges()">Apply 10% increase</button><output id="chargesOutput" class="result"></output></div>
+        <div id="task12" class="task-card"><div class="task-title"><span>12</span><div><h3>Sort service charges</h3><p>Sort service charges in ascending numerical order.</p></div></div><button onclick="sortCharges()">Sort charges ascending</button><output id="sortOutput" class="result"></output></div>
+        <div id="task13" class="task-card"><div class="task-title"><span>13</span><div><h3>Remove discontinued service</h3><p>Use splice() to remove a discontinued city service.</p></div></div><button onclick="removeService()">Remove discontinued service</button><output id="removeOutput" class="result"></output></div>
+        <div id="task14" class="task-card"><div class="task-title"><span>14</span><div><h3>Replace service category</h3><p>Use splice() to replace a service category with a new one.</p></div></div><button onclick="replaceService()">Replace category</button><output id="replaceServiceOutput" class="result"></output></div>
+
+        <div class="task-group-label">03 — FUNCTIONS AND CALCULATIONS</div>
+        <div id="task15" class="task-card"><div class="task-title"><span>15</span><div><h3>Service charge calculator</h3><p>Perform addition, subtraction, multiplication and division.</p></div></div><div class="input-row"><div><label for="calcA">First number</label><input id="calcA" type="number" value="120"></div><div><label for="calcB">Second number</label><input id="calcB" type="number" value="30"></div></div><div class="button-row"><button onclick="calculate('+')">Add +</button><button onclick="calculate('-')">Subtract −</button><button onclick="calculate('*')">Multiply ×</button><button onclick="calculate('/')">Divide ÷</button></div><output id="calcOutput" class="result"></output></div>
+        <div id="task16" class="task-card"><div class="task-title"><span>16</span><div><h3>Total cost of three services</h3><p>Calculate the total cost of three selected city services.</p></div></div><div class="input-row three"><div><label for="cost1">Service 1 (€)</label><input id="cost1" type="number" value="25"></div><div><label for="cost2">Service 2 (€)</label><input id="cost2" type="number" value="40"></div><div><label for="cost3">Service 3 (€)</label><input id="cost3" type="number" value="15"></div></div><button onclick="totalThree()">Calculate total</button><output id="totalOutput" class="result"></output></div>
+        <div id="task17" class="task-card"><div class="task-title"><span>17</span><div><h3>Service tax calculator</h3><p>Calculate tax using a user-provided percentage.</p></div></div><div class="input-row"><div><label for="taxCharge">Service charge (€)</label><input id="taxCharge" type="number" value="100"></div><div><label for="taxRate">Tax percentage</label><input id="taxRate" type="number" value="21"></div></div><button onclick="calculateTax()">Calculate tax</button><output id="taxOutput" class="result"></output></div>
+        <div id="task18" class="task-card"><div class="task-title"><span>18</span><div><h3>Palindrome reference</h3><p>Check whether a complaint reference number reads the same backwards.</p></div></div><label for="palindromeInput">Reference number</label><input id="palindromeInput" value="12321"><button onclick="checkPalindrome()">Check reference</button><output id="palindromeOutput" class="result"></output></div>
+        <div id="task19" class="task-card"><div class="task-title"><span>19</span><div><h3>Count service requests</h3><p>Calculate the total number of requests from multiple categories.</p></div></div><div class="input-row three"><div><label for="req1">Roads</label><input id="req1" type="number" value="12"></div><div><label for="req2">Waste</label><input id="req2" type="number" value="8"></div><div><label for="req3">Water</label><input id="req3" type="number" value="5"></div></div><button onclick="countRequests()">Count all requests</button><output id="requestsOutput" class="result"></output></div>
+
+        <div class="task-group-label">04 — INPUT AND VALIDATION</div>
+        <div id="task20" class="task-card"><div class="task-title"><span>20</span><div><h3>10-digit citizen reference</h3><p>Popup must accept exactly 10 numeric digits.</p></div></div><button onclick="citizenReference()">Enter citizen reference</button><output id="citizenRefOutput" class="result"></output></div>
+        <div id="task21" class="task-card"><div class="task-title"><span>21</span><div><h3>Numeric operation or string join</h3><p>Apply arithmetic to numeric values and concatenation to string values.</p></div></div><div class="input-row"><div><label for="mixedA">First value</label><input id="mixedA" value="12"></div><div><label for="mixedB">Second value</label><input id="mixedB" value="8"></div></div><button onclick="mixedInputs()">Process values</button><output id="mixedOutput" class="result"></output></div>
+        <div id="task22" class="task-card"><div class="task-title"><span>22</span><div><h3>Numeric request reference</h3><p>Validate that a service request reference contains only numbers.</p></div></div><label for="numericRef">Request reference</label><input id="numericRef" placeholder="Enter digits only"><button onclick="validateNumericRef()">Validate reference</button><output id="numericRefOutput" class="result"></output></div>
+        <div id="task23" class="task-card"><div class="task-title"><span>23</span><div><h3>Age validation</h3><p>Citizen must be at least 18 years old to register.</p></div></div><label for="ageInput">Citizen age</label><input id="ageInput" type="number" min="0" placeholder="Enter age"><button onclick="validateAge()">Check eligibility</button><output id="ageOutput" class="result"></output></div>
+
+        <div class="task-group-label">05 — FORMS AND DATA HANDLING</div>
+        <div id="task24" class="task-card wide"><div class="task-title"><span>24</span><div><h3>Citizen service request form</h3><p>Collect name, email, mobile, category, complaint and submission date.</p></div></div>
+          <form id="request-form" class="request-form">
+            <div class="input-row"><div><label for="citizenName">Full name *</label><input id="citizenName" required minlength="2" placeholder="Your full name"></div><div><label for="citizenEmail">Email *</label><input id="citizenEmail" type="email" required placeholder="name@example.com"></div></div>
+            <div class="input-row"><div><label for="citizenMobile">Mobile number *</label><input id="citizenMobile" type="tel" required pattern="[0-9+ ()-]{7,20}" placeholder="+371 ..."></div><div><label for="serviceCategory">Service category *</label><select id="serviceCategory" required><option value="">Choose a category</option><option>Road Maintenance</option><option>Waste Management</option><option>Water Supply</option><option>Street Lighting</option><option>Public Transport</option></select></div></div>
+            <label for="complaintDescription">Complaint description *</label><textarea id="complaintDescription" required minlength="5" rows="3" placeholder="Describe the issue..."></textarea>
+            <label for="submissionDate">Submission date *</label><input id="submissionDate" type="date" required>
+            <div class="button-row"><button type="submit">Submit service request</button><button type="reset" class="secondary">Reset form</button></div>
+            <p id="formMessage" class="form-message" role="status"></p>
+          </form>
+        </div>
+        <div id="task25" class="task-card wide"><div class="task-title"><span>25</span><div><h3>Submitted complaints table</h3><p>Show complaint records with category and submission date.</p></div></div><div class="table-wrap"><table><thead><tr><th>Citizen</th><th>Complaint</th><th>Category</th><th>Submission date</th></tr></thead><tbody id="complaintTable"><tr><td colspan="4" class="empty">No requests submitted yet.</td></tr></tbody></table></div></div>
+        <div id="task26" class="task-card"><div class="task-title"><span>26</span><div><h3>Success message and reset</h3><p>Show success after valid submission and clear results with Reset.</p></div></div><p class="muted">Submit a valid request in Task 24. Use its Reset button to clear the form and submitted table.</p><output id="resetOutput" class="result">Waiting for a submission.</output></div>
+
+        <div class="task-group-label">06 — OBJECTS, TIME AND EVENTS</div>
+        <div id="task27" class="task-card"><div class="task-title"><span>27</span><div><h3>Citizen object</h3><p>Create an object with name, age, city and contact number.</p></div></div><button onclick="showCitizenObject()">Display citizen object</button><output id="objectOutput" class="result"></output></div>
+        <div id="task28" class="task-card wide"><div class="task-title"><span>28</span><div><h3>Three service request cards</h3><p>Store three requests as objects and display their properties in separate cards.</p></div></div><p class="muted">Double-click any card to clear the card display area (Task 30).</p><div id="requestCards" class="request-cards"></div></div>
+        <div id="task29" class="task-card"><div class="task-title"><span>29</span><div><h3>Processing timer</h3><p>Start, pause and reset a service request processing timer.</p></div></div><div id="timerDisplay" class="timer">00:00</div><div class="button-row"><button onclick="startTimer()">Start</button><button onclick="pauseTimer()" class="secondary">Pause</button><button onclick="resetTimer()" class="secondary">Reset</button></div><output id="timerOutput" class="result">Timer ready.</output></div>
+        <div id="task30" class="task-card"><div class="task-title"><span>30</span><div><h3>Double-click to clear results</h3><p>Double-click a service request card to clear its displayed result area.</p></div></div><button class="secondary" onclick="restoreCards()">Restore request cards</button><output id="doubleClickOutput" class="result">Double-click any request card in Task 28. The cards area will be cleared.</output></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section wrap about-section">
+  <div><span class="eyebrow">ABOUT THE PROJECT</span><h2>Technology for a more responsive city.</h2><p>This practical project demonstrates core JavaScript concepts through a Smart City Service Portal. Citizens can prepare service requests while the portal demonstrates text processing, arrays, calculations, validation, forms, objects, timers and events.</p></div>
+  <div class="about-points"><div><b>01</b><span>HTML5 semantic structure</span></div><div><b>02</b><span>Responsive CSS layout</span></div><div><b>03</b><span>Interactive JavaScript tasks</span></div></div>
+</section>
+</main>
+<footer><div class="wrap footer-inner"><a class="brand footer-brand" href="#home">City<span class="brand-light">Connect</span></a><p>Web Technologies • Practical Examination 2026/2027 • Set E</p><a href="#home">Back to top ↑</a></div></footer>
+<script src="script.js"></script>
+</body>
+</html>
