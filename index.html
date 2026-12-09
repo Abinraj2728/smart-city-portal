@@ -1,1 +1,433 @@
-Add Smart City Service Portal
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart City Service Portal · SET E</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, 'Segoe UI', Roboto, sans-serif; }
+    body { background: #f0f4fa; margin: 0; padding: 1.5rem 1rem; color: #1e2b3a; }
+    .container { max-width: 1300px; margin: 0 auto; }
+    h1 { font-size: 2.1rem; margin: 0 0 0.25rem; color: #0f2b4b; border-left: 8px solid #2a7de1; padding-left: 1rem; }
+    .subhead { margin: 0 0 1.5rem 1.8rem; color: #3c5a7a; font-weight: 400; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+    .card { background: white; border-radius: 24px; padding: 1.2rem 1.3rem 1.5rem; box-shadow: 0 6px 18px rgba(0,20,50,0.08); border: 1px solid #dde7f2; }
+    .card h3 { margin: 0 0 1rem 0; font-size: 1.2rem; font-weight: 600; color: #173e6b; border-bottom: 2px solid #e2ecfe; padding-bottom: .5rem; display: flex; align-items: center; gap: 8px; }
+    .badge { background: #2a7de1; color: white; font-size: .7rem; font-weight: 600; padding: 2px 9px; border-radius: 40px; margin-left: auto; }
+    label { font-size: .85rem; font-weight: 500; color: #2a4765; display: block; margin-top: .7rem; }
+    input, textarea, select, button { font-size: .9rem; border-radius: 12px; border: 1px solid #ccdaea; padding: .55rem .8rem; width: 100%; background: white; }
+    button { background: #eef4fc; border: 1px solid #bed4f0; font-weight: 500; cursor: pointer; width: auto; padding: .55rem 1.1rem; color: #12407a; }
+    button.primary { background: #1a6ee0; border-color: #1a6ee0; color: white; }
+    button:hover { background: #dfeaff; }
+    button.primary:hover { background: #0f5bcb; }
+    .row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: .6rem; }
+    .out { background: #f6faff; border-radius: 14px; padding: .7rem 1rem; margin-top: .8rem; border-left: 4px solid #2a7de1; font-size: .9rem; word-break: break-word; white-space: pre-wrap; }
+    .small { font-size: .8rem; color: #4c6280; }
+    table { width: 100%; border-collapse: collapse; font-size: .85rem; margin-top: 1rem; background: white; border-radius: 12px; overflow: hidden; }
+    th { background: #e3edfe; text-align: left; padding: .6rem .5rem; font-weight: 600; color: #0c2d4e; }
+    td { padding: .5rem; border-bottom: 1px solid #e6edf6; }
+    .cards-container { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+    .citizen-card { background: #f9fcff; border: 1px solid #c8ddf5; border-radius: 20px; padding: 1rem 1.2rem; flex: 1 1 180px; }
+    .timer-box { font-size: 2rem; font-weight: 600; font-family: monospace; background: #eaf2fe; border-radius: 16px; padding: .8rem; text-align: center; letter-spacing: 2px; margin-bottom: .5rem; }
+    .reset-btn { background: #ffe9e9; border-color: #f7c1c1; color: #b11f1f; }
+    .success-msg { background: #dff0d8; color: #1e6b2f; border-radius: 12px; padding: .7rem; margin-top: 1rem; font-weight: 500; }
+    .hidden { display: none; }
+    hr { border: none; border-top: 1px solid #d7e3f2; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>🏙️ Smart City Service Portal</h1>
+  <div class="subhead">SET E – practical examination · all 30 tasks integrated</div>
+
+  <div class="grid">
+    <!-- 1–6 STRING -->
+    <div class="card">
+      <h3>📝 Complaint tools <span class="badge">1–6</span></h3>
+      <label>Complaint description</label>
+      <textarea id="complaintInput" rows="2">Street light not working near park. Need repair urgently!</textarea>
+      <label>Reference (for char extraction)</label>
+      <input id="refInput" value="CMP-2025-789" />
+      <div class="row">
+        <button id="reverseBtn">1. Reverse</button>
+        <button id="extractCharsBtn">2. 1st,2nd,last</button>
+        <button id="longestWordBtn">3. Longest word</button>
+        <button id="upperBtn">4. Uppercase</button>
+      </div>
+      <label style="margin-top:.8rem;">Replace word</label>
+      <div style="display:flex; gap:6px;">
+        <input id="replaceFrom" placeholder="old" value="park" style="flex:1;">
+        <input id="replaceTo" placeholder="new" value="garden" style="flex:1;">
+        <button id="replaceBtn">5. Replace</button>
+      </div>
+      <button id="countBtn" style="margin-top:.6rem;">6. Count words / spaces / special</button>
+      <div id="stringOutput" class="out">Results appear here…</div>
+    </div>
+
+    <!-- 7–14 ARRAYS -->
+    <div class="card">
+      <h3>📋 Services & arrays <span class="badge">7–14</span></h3>
+      <div><strong>Categories:</strong> <span id="categoryList"></span></div>
+      <div class="row" style="margin-top:.3rem;">
+        <button id="showSecondBtn">8. 2nd category</button>
+        <button id="showIndexBtn">10. Index of "Water"</button>
+        <button id="mapChargesBtn">11. +10% charges</button>
+        <button id="sortChargesBtn">12. Sort charges</button>
+      </div>
+      <div style="margin-top:.6rem;"><strong>Charges:</strong> <span id="chargesList">50, 120, 75, 200</span></div>
+      <label style="margin-top:.8rem;">Reported issues (popup input → final element)</label>
+      <button id="popupIssuesBtn">9. Add issues via popup</button>
+      <div class="row" style="margin-top:.5rem;">
+        <button id="spliceRemoveBtn">13. Remove discontinued service</button>
+        <button id="spliceReplaceBtn">14. Replace a service</button>
+      </div>
+      <div id="arrayOutput" class="out">Array results…</div>
+    </div>
+
+    <!-- 15–19 FUNCTIONS -->
+    <div class="card">
+      <h3>🧮 Functions & calculations <span class="badge">15–19</span></h3>
+      <label>Service charge calculator (two numbers)</label>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <input id="calcA" type="number" value="100" style="flex:1;">
+        <input id="calcB" type="number" value="25" style="flex:1;">
+        <select id="calcOp" style="flex:1;">
+          <option value="add">+</option><option value="sub">−</option><option value="mul">×</option><option value="div">÷</option>
+        </select>
+        <button id="calcBtn">Calculate</button>
+      </div>
+      <div id="calcOutput" class="out" style="margin-top:.4rem;">—</div>
+      <div class="row" style="margin-top:.6rem;">
+        <button id="totalThreeBtn">16. Total of 3 services</button>
+        <button id="taxBtn">17. Tax (prompt %)</button>
+        <button id="palindromeBtn">18. Palindrome check</button>
+        <button id="totalRequestsBtn">19. Total service requests</button>
+      </div>
+      <div id="functionOutput" class="out" style="margin-top:.4rem;">—</div>
+    </div>
+
+    <!-- 20–23 VALIDATION -->
+    <div class="card">
+      <h3>🔐 Input & validation <span class="badge">20–23</span></h3>
+      <button id="ref10Btn">20. Enter 10-digit reference</button>
+      <div class="row" style="margin-top:.4rem;">
+        <button id="twoValBtn">21. Two popup values (arith/string)</button>
+        <button id="onlyNumericBtn">22. Validate request (only numbers)</button>
+        <button id="ageValidateBtn">23. Validate age ≥ 18</button>
+      </div>
+      <div id="validationOutput" class="out" style="margin-top:.6rem;">—</div>
+    </div>
+
+    <!-- 24–26 FORM -->
+    <div class="card" style="grid-column: span 2;">
+      <h3>📬 Service request form <span class="badge">24–26</span></h3>
+      <form id="serviceForm" style="display:grid; grid-template-columns:1fr 1fr; gap:.7rem 1rem;">
+        <div><label>Full name</label><input id="fName" required></div>
+        <div><label>Email</label><input id="fEmail" type="email" required></div>
+        <div><label>Mobile number</label><input id="fMobile" required></div>
+        <div><label>Service category</label>
+          <select id="fCategory"><option>Water supply</option><option>Street light</option><option>Waste management</option><option>Road repair</option></select>
+        </div>
+        <div style="grid-column: span 2;"><label>Complaint description</label><textarea id="fDesc" rows="2" required></textarea></div>
+        <div><label>Submission date</label><input id="fDate" type="date" required></div>
+        <div style="display:flex; align-items:flex-end; gap:8px;">
+          <button type="submit" class="primary">Submit request</button>
+          <button type="button" id="resetFormBtn" class="reset-btn">Reset</button>
+        </div>
+      </form>
+      <div id="formSuccess" class="success-msg hidden"></div>
+      <div id="tableContainer" style="margin-top:1rem;"><em>Submitted complaints appear here.</em></div>
+    </div>
+
+    <!-- 27–28 OBJECTS -->
+    <div class="card">
+      <h3>👥 Citizen objects <span class="badge">27–28</span></h3>
+      <button id="showCitizenBtn">27. Show citizen object</button>
+      <div id="citizenObjectOut" class="out" style="margin-top:.4rem;">—</div>
+      <hr>
+      <button id="showRequestsBtn">28. Display 3 service requests as cards</button>
+      <div id="requestCards" class="cards-container"></div>
+    </div>
+
+    <!-- 29–30 TIMER -->
+    <div class="card">
+      <h3>⏱️ Processing timer & dblclick <span class="badge">29–30</span></h3>
+      <div class="timer-box" id="timerDisplay">00:00:00</div>
+      <div class="row">
+        <button id="timerStartBtn" class="primary">Start</button>
+        <button id="timerPauseBtn">Pause</button>
+        <button id="timerResetBtn" class="reset-btn">Reset</button>
+      </div>
+      <div style="margin-top:1rem;">
+        <div class="citizen-card" id="dblCard" style="cursor:pointer;" title="Double-click to clear result area">
+          <strong>🔔 Service request card</strong>
+          <div id="dblResult" style="margin-top:.4rem;">Result area – double-click me!</div>
+        </div>
+        <div class="small" style="margin-top:.4rem;">Double-click the card to clear its result area.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ============ STRING (1–6) ============
+  const complaint = document.getElementById('complaintInput');
+  const ref = document.getElementById('refInput');
+  const stringOut = document.getElementById('stringOutput');
+
+  document.getElementById('reverseBtn').onclick = () => {
+    stringOut.innerText = 'Reversed: ' + complaint.value.split('').reverse().join('');
+  };
+  document.getElementById('extractCharsBtn').onclick = () => {
+    const r = ref.value;
+    if (r.length < 2) { stringOut.innerText = 'Reference too short.'; return; }
+    stringOut.innerText = `1st: "${r[0]}"  2nd: "${r[1]}"  last: "${r[r.length-1]}"`;
+  };
+  document.getElementById('longestWordBtn').onclick = () => {
+    const words = complaint.value.split(/\s+/).filter(w => w.length);
+    if (!words.length) { stringOut.innerText = 'No words.'; return; }
+    const longest = words.reduce((a,b) => a.length >= b.length ? a : b, '');
+    stringOut.innerText = `Longest word: "${longest}" (length ${longest.length})`;
+  };
+  document.getElementById('upperBtn').onclick = () => {
+    stringOut.innerText = 'Uppercase: ' + complaint.value.toUpperCase();
+  };
+  document.getElementById('replaceBtn').onclick = () => {
+    const from = document.getElementById('replaceFrom').value;
+    const to = document.getElementById('replaceTo').value;
+    if (!from) { stringOut.innerText = 'Enter a word to replace.'; return; }
+    stringOut.innerText = 'Replaced: ' + complaint.value.replaceAll(from, to);
+  };
+  document.getElementById('countBtn').onclick = () => {
+    const txt = complaint.value;
+    const words = txt.trim() === '' ? 0 : txt.trim().split(/\s+/).length;
+    const spaces = (txt.match(/ /g) || []).length;
+    const special = (txt.match(/[^a-zA-Z0-9\s]/g) || []).length;
+    stringOut.innerText = `Words: ${words}, Spaces: ${spaces}, Special characters: ${special}`;
+  };
+
+  // ============ ARRAYS (7–14) ============
+  let categories = ['Water supply', 'Street light', 'Waste management', 'Road repair', 'Park maintenance'];
+  let charges = [50, 120, 75, 200];
+
+  function renderCategories() { document.getElementById('categoryList').innerText = categories.join(' · '); }
+  function renderCharges() { document.getElementById('chargesList').innerText = charges.join(', '); }
+  renderCategories(); renderCharges();
+
+  document.getElementById('showSecondBtn').onclick = () => {
+    document.getElementById('arrayOutput').innerText = 'Second service: ' + (categories[1] || 'not available');
+  };
+  document.getElementById('showIndexBtn').onclick = () => {
+    const idx = categories.indexOf('Water supply');
+    document.getElementById('arrayOutput').innerText = idx !== -1 ? `Index of "Water supply" = ${idx}` : 'Not found';
+  };
+  document.getElementById('mapChargesBtn').onclick = () => {
+    charges = charges.map(c => Math.round(c * 1.1 * 100) / 100);
+    renderCharges();
+    document.getElementById('arrayOutput').innerText = 'Charges +10%: ' + charges.join(', ');
+  };
+  document.getElementById('sortChargesBtn').onclick = () => {
+    charges.sort((a,b) => a - b);
+    renderCharges();
+    document.getElementById('arrayOutput').innerText = 'Sorted charges: ' + charges.join(', ');
+  };
+  document.getElementById('popupIssuesBtn').onclick = () => {
+    const issues = [];
+    for (let i = 0; i < 3; i++) {
+      const val = prompt(`Enter reported issue #${i+1}:`);
+      if (val === null) break;
+      issues.push(val);
+    }
+    const finalElement = issues.length ? issues[issues.length-1] : '—';
+    document.getElementById('arrayOutput').innerText = `Issues: [${issues.join(', ')}]  → final element: "${finalElement}"`;
+  };
+  document.getElementById('spliceRemoveBtn').onclick = () => {
+    if (categories.length > 1) {
+      const removed = categories.splice(2, 1);
+      renderCategories();
+      document.getElementById('arrayOutput').innerText = `Removed: ${removed[0]}. New list: ${categories.join(', ')}`;
+    } else {
+      document.getElementById('arrayOutput').innerText = 'Too few categories.';
+    }
+  };
+  document.getElementById('spliceReplaceBtn').onclick = () => {
+    if (categories.length > 0) {
+      categories.splice(0, 1, 'Electricity');
+      renderCategories();
+      document.getElementById('arrayOutput').innerText = `Replaced first category with "Electricity". List: ${categories.join(', ')}`;
+    }
+  };
+
+  // ============ FUNCTIONS (15–19) ============
+  function calc(a, b, op) {
+    a = Number(a); b = Number(b);
+    switch (op) {
+      case 'add': return a + b;
+      case 'sub': return a - b;
+      case 'mul': return a * b;
+      case 'div': return b !== 0 ? a / b : 'division by zero';
+      default: return NaN;
+    }
+  }
+  document.getElementById('calcBtn').onclick = () => {
+    const a = document.getElementById('calcA').value;
+    const b = document.getElementById('calcB').value;
+    const op = document.getElementById('calcOp').value;
+    document.getElementById('calcOutput').innerText = 'Result: ' + calc(a, b, op);
+  };
+  document.getElementById('totalThreeBtn').onclick = () => {
+    const s1 = parseFloat(prompt('Service 1 charge:') || 0);
+    const s2 = parseFloat(prompt('Service 2 charge:') || 0);
+    const s3 = parseFloat(prompt('Service 3 charge:') || 0);
+    const total = (s1||0) + (s2||0) + (s3||0);
+    document.getElementById('functionOutput').innerText = `Total of three services: ${total}`;
+  };
+  document.getElementById('taxBtn').onclick = () => {
+    const charge = parseFloat(prompt('Enter service charge:') || 0);
+    const pct = parseFloat(prompt('Enter tax percentage (%):') || 0);
+    const tax = charge * pct / 100;
+    document.getElementById('functionOutput').innerText = `Tax amount: ${tax.toFixed(2)} (charge: ${charge}, ${pct}%)`;
+  };
+  document.getElementById('palindromeBtn').onclick = () => {
+    const refNum = prompt('Enter complaint reference number:');
+    if (!refNum) return;
+    const clean = refNum.replace(/\s/g, '');
+    const isPal = clean === clean.split('').reverse().join('');
+    document.getElementById('functionOutput').innerText = `Reference "${refNum}" is ${isPal ? '' : 'NOT '}a palindrome.`;
+  };
+  document.getElementById('totalRequestsBtn').onclick = () => {
+    const counts = [12, 7, 5, 9, 3];
+    const total = counts.reduce((sum, c) => sum + c, 0);
+    document.getElementById('functionOutput').innerText = `Total service requests across all categories: ${total}`;
+  };
+
+  // ============ VALIDATION (20–23) ============
+  document.getElementById('ref10Btn').onclick = () => {
+    const val = prompt('Enter 10-digit numeric reference:');
+    const out = document.getElementById('validationOutput');
+    if (val === null) return;
+    const isValid = /^\d{10}$/.test(val);
+    out.innerText = isValid ? `✔ Valid reference: ${val}` : `✖ Invalid: must be exactly 10 digits. You entered: "${val}"`;
+  };
+  document.getElementById('twoValBtn').onclick = () => {
+    const v1 = prompt('Enter first value:');
+    const v2 = prompt('Enter second value:');
+    if (v1 === null || v2 === null) return;
+    const out = document.getElementById('validationOutput');
+    const num1 = Number(v1), num2 = Number(v2);
+    const bothNumeric = !isNaN(num1) && !isNaN(num2) && v1.trim() !== '' && v2.trim() !== '';
+    if (bothNumeric) {
+      out.innerText = `Numeric inputs → addition: ${num1 + num2}, subtraction: ${num1 - num2}, multiplication: ${num1 * num2}, division: ${num2 !== 0 ? (num1/num2).toFixed(2) : 'undefined'}`;
+    } else {
+      out.innerText = `String concatenation: "${v1}${v2}"`;
+    }
+  };
+  document.getElementById('onlyNumericBtn').onclick = () => {
+    const val = prompt('Enter service request reference (only numbers allowed):');
+    if (val === null) return;
+    const onlyNumbers = /^\d+$/.test(val);
+    document.getElementById('validationOutput').innerText = onlyNumbers ? `✔ "${val}" contains only numbers.` : `✖ "${val}" contains non-numeric characters.`;
+  };
+  document.getElementById('ageValidateBtn').onclick = () => {
+    const age = prompt('Enter citizen age:');
+    if (age === null) return;
+    const ageNum = Number(age);
+    const valid = !isNaN(ageNum) && ageNum >= 18;
+    document.getElementById('validationOutput').innerText = valid ? `✔ Age ${ageNum} accepted for registration.` : `✖ Age must be at least 18. Got: ${age}`;
+  };
+
+  // ============ FORM (24–26) ============
+  const form = document.getElementById('serviceForm');
+  const tableContainer = document.getElementById('tableContainer');
+  const formSuccess = document.getElementById('formSuccess');
+  let submissions = [];
+
+  function renderTable() {
+    if (submissions.length === 0) {
+      tableContainer.innerHTML = '<em>Submitted complaints appear here.</em>';
+      return;
+    }
+    let html = '<table><thead><tr><th>Name</th><th>Category</th><th>Description</th><th>Date</th></tr></thead><tbody>';
+    submissions.forEach(s => {
+      html += `<tr><td>${s.name}</td><td>${s.category}</td><td>${s.desc}</td><td>${s.date}</td></tr>`;
+    });
+    html += '</tbody></table>';
+    tableContainer.innerHTML = html;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('fName').value.trim();
+    const email = document.getElementById('fEmail').value.trim();
+    const mobile = document.getElementById('fMobile').value.trim();
+    const category = document.getElementById('fCategory').value;
+    const desc = document.getElementById('fDesc').value.trim();
+    const date = document.getElementById('fDate').value;
+    if (!name || !email || !mobile || !desc || !date) { alert('Please fill all fields.'); return; }
+    submissions.push({ name, email, mobile, category, desc, date });
+    renderTable();
+    formSuccess.innerText = '✔ Complaint submitted successfully!';
+    formSuccess.classList.remove('hidden');
+    form.reset();
+    document.getElementById('fDate').valueAsDate = new Date();
+  });
+
+  document.getElementById('resetFormBtn').onclick = () => {
+    form.reset();
+    formSuccess.classList.add('hidden');
+    tableContainer.innerHTML = '<em>Submitted complaints appear here.</em>';
+    submissions = [];
+    document.getElementById('fDate').valueAsDate = new Date();
+  };
+  document.getElementById('fDate').valueAsDate = new Date();
+
+  // ============ OBJECTS (27–28) ============
+  const citizen = { name: 'Aisha Khan', age: 32, city: 'Mumbai', contact: '+91 98765 43210' };
+  document.getElementById('showCitizenBtn').onclick = () => {
+    document.getElementById('citizenObjectOut').innerText = JSON.stringify(citizen, null, 2);
+  };
+
+  const serviceRequests = [
+    { id: 'REQ-101', category: 'Water supply', status: 'Pending', citizen: 'Ravi', date: '2025-04-10' },
+    { id: 'REQ-102', category: 'Street light', status: 'In progress', citizen: 'Meera', date: '2025-04-12' },
+    { id: 'REQ-103', category: 'Waste management', status: 'Resolved', citizen: 'Arjun', date: '2025-04-09' }
+  ];
+  document.getElementById('showRequestsBtn').onclick = () => {
+    const container = document.getElementById('requestCards');
+    container.innerHTML = '';
+    serviceRequests.forEach(req => {
+      const card = document.createElement('div');
+      card.className = 'citizen-card';
+      card.innerHTML = `<strong>${req.id}</strong><br>${req.category}<br><span class="small">${req.citizen} · ${req.date}<br>Status: ${req.status}</span>`;
+      container.appendChild(card);
+    });
+  };
+
+  // ============ TIMER (29) ============
+  let timerInterval = null;
+  let seconds = 0;
+  const timerDisplay = document.getElementById('timerDisplay');
+  function updateTimerDisplay() {
+    const h = String(Math.floor(seconds / 3600)).padStart(2, '0');
+    const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+    const s = String(seconds % 60).padStart(2, '0');
+    timerDisplay.innerText = `${h}:${m}:${s}`;
+  }
+  document.getElementById('timerStartBtn').onclick = () => {
+    if (timerInterval) return;
+    timerInterval = setInterval(() => { seconds++; updateTimerDisplay(); }, 1000);
+  };
+  document.getElementById('timerPauseBtn').onclick = () => {
+    clearInterval(timerInterval); timerInterval = null;
+  };
+  document.getElementById('timerResetBtn').onclick = () => {
+    clearInterval(timerInterval); timerInterval = null; seconds = 0; updateTimerDisplay();
+  };
+
+  // ============ DOUBLE CLICK (30) ============
+  document.getElementById('dblCard').addEventListener('dblclick', () => {
+    document.getElementById('dblResult').innerText = '';
+  });
+</script>
+</body>
+</html>
